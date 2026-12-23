@@ -1,0 +1,61 @@
+/* Hero: photo with overlay and title */
+.d-media{position:relative;display:grid;min-height:clamp(440px,72vh,720px);border-bottom:10px solid var(--accent)}
+.d-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d-media::after{content:"";position:absolute;inset:0;background:linear-gradient(#000b,#0007 40%,#000d)}
+.d-title{position:relative;z-index:1;align-self:end;min-width:0;padding:140px max(24px,calc((100% - 1340px)/2)) 48px;color:#fff}
+.d-title span{display:block;font-weight:700;font-size:21px;color:var(--accent);margin-bottom:12px}
+.d-title h1{margin:0;max-width:14ch;font-size:clamp(48px,7vw,112px)}
+.d-info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding:40px max(24px,calc((100% - 1340px)/2))}
+.d-info p{order:-1;max-width:56ch;margin:0;flex:1 1 320px}
+.d-info .back{order:1;flex-basis:100%}
+.back{color:var(--accent);font-weight:700}
+.sec{padding:70px max(24px,calc((100% - 1340px)/2))}
+.sec h2{font-size:clamp(36px,5vw,72px);margin-bottom:34px}
+details{border-bottom:1px solid #333;padding:20px 0;max-width:900px}
+summary{font-size:21px;font-weight:700;cursor:pointer}
+details p{margin-top:10px}
+.next{display:block;background:var(--accent);color:#000;text-decoration:none;padding:50px max(24px,calc((100% - 1340px)/2));font:700 clamp(32px,5vw,72px)/1.1 Antonio,sans-serif;text-transform:uppercase}
+.next small{display:block;font:700 16px Raleway,sans-serif;text-transform:none}
+.view{display:inline-block;margin-left:18px;color:#fff;font-weight:700}
+
+/* What you get: overlapping circles */
+.get{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0 12px 70px}
+.get li{min-width:0;aspect-ratio:1;border-radius:50%;margin:0 -12px;padding:30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--pink);color:#fff;font-size:15px;line-height:1.45;position:relative;transition:transform .3s}
+.get li:nth-child(2){background:var(--yellow);color:#000}
+.get li:nth-child(3){background:var(--teal);color:#000}
+.get li:nth-child(4){background:#fff;color:#000}
+.get li:nth-child(even){top:70px}
+.get li:hover{transform:scale(1.08);z-index:2}
+.get b{font:700 clamp(20px,2.2vw,32px)/1.15 Antonio,sans-serif;text-transform:uppercase;margin-bottom:8px}
+@media(max-width:900px){
+ .get{grid-template-columns:minmax(0,1fr);justify-items:center;padding:0}
+ .get li{width:min(290px,100%);margin:-12px 0}
+ .get li:nth-child(even){top:0}
+ .get li:nth-child(odd){left:-20px}.get li:nth-child(even){left:20px}
+}
+
+/* How it goes: ticket stubs */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;counter-reset:f}
+.flow li{counter-increment:f;background:var(--pink);color:#fff;border-radius:18px;padding:24px 26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;rotate:-2deg;transition:rotate .25s,translate .25s;-webkit-mask:radial-gradient(circle 16px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.flow li:nth-child(2){background:var(--yellow);color:#000}
+.flow li:nth-child(3){background:var(--teal);color:#000}
+.flow li:nth-child(4){background:#fff;color:#000}
+.flow li:nth-child(even){rotate:2deg}
+.flow li:hover{rotate:0deg;translate:0 -10px}
+.flow li::before{content:counter(f);font:700 72px/1 Antonio,sans-serif}
+.flow b{display:block;font-size:21px;line-height:1.35;border-top:2px dashed currentColor;padding-top:18px;min-height:76px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{min-height:200px}}
+@media(prefers-reduced-motion:reduce){.flow li,.get li{transition:none}}
+
+/* Questions: split layout */
+.faq{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:48px;align-items:start}
+.faq h2{margin-bottom:14px}
+.faq details{max-width:none}
+.faq details:first-child{padding-top:0}
+.faq summary{display:flex;justify-content:space-between;gap:16px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:800px){.faq{grid-template-columns:minmax(0,1fr);gap:28px}}

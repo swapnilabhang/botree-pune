@@ -1,0 +1,32 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Raleway,sans-serif;background:#0d0d0f;color:#fff;line-height:1.6}
+h1,h2,.c-name{font-family:Antonio,sans-serif;text-transform:uppercase;line-height:1.05}
+.sv-hero{padding:150px max(24px,calc((100% - 1340px)/2)) 24px}
+h1{font-size:clamp(58px,11vw,180px)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:72px}
+.chips a{color:#fff;text-decoration:none;border:2px solid var(--teal);border-radius:40px;padding:8px 20px;font-weight:700}
+.chips a:hover,.chips a:focus-visible{background:var(--yellow);border-color:var(--yellow);color:#000}
+.stack{padding:0 max(14px,calc((100% - 1340px)/2)) 60px}
+/* Card ek-mekanvar stack hotat */
+.card{position:sticky;top:calc(80px + var(--k) * 16px);display:grid;grid-template-columns:1.1fr .9fr;min-height:min(620px,calc(100vh - 170px));margin-bottom:12vh;border-radius:28px;overflow:hidden;box-shadow:0 -10px 30px rgba(0,0,0,.35);scroll-margin-top:80px;background:#17171a;color:#fff;border:1px solid #333}
+.c-text{padding:clamp(24px,4vw,60px);align-self:center}
+.c-name{font-size:22px;margin-bottom:14px}
+.card h2{font-size:clamp(36px,4.6vw,76px);margin-bottom:18px}
+.card ul{display:grid;grid-template-columns:1fr 1fr;list-style:none;margin:24px 0 30px}
+.card li{border-top:1px solid currentColor;padding:10px 8px 10px 0;font-weight:700}
+.c-btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:40px}
+.card::after{content:"";grid-column:2;grid-row:1}
+.steps{padding:60px max(24px,calc((100% - 1340px)/2)) 90px}
+.steps h2{font-size:clamp(40px,6vw,90px);margin-bottom:40px}
+.steps ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--teal);padding:20px 24px 20px 0}
+.steps li:nth-child(even){border-color:var(--pink)}
+.steps li::before{content:counter(s);display:block;font:700 70px/1 Antonio,sans-serif;color:var(--yellow)}
+.steps b{display:block;font-size:24px;margin:8px 0}
+@media(max-width:800px){
+ .card{position:relative;top:0;grid-template-columns:1fr;margin-bottom:20px}
+ .card::after{display:none}
+ .steps ol{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

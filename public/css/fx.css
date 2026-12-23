@@ -1,0 +1,11 @@
+/* 3: stack hotana magcha card lahan ani tirka */
+.card{transform-origin:50% 0;will-change:transform}
+/* 5: stickers */
+.card ul{display:flex;flex-wrap:wrap;gap:14px 10px}
+.card li{border:2px solid #000;border-radius:40px;padding:8px 18px;background:#fff;color:#000;box-shadow:4px 4px 0 #000;rotate:-4deg;cursor:grab;user-select:none;touch-action:none;position:relative;transition:scale .2s}
+.card li:nth-child(even){rotate:3deg}
+.c1 li:nth-child(odd),.c4 li:nth-child(odd){background:var(--yellow)}
+.card li:hover{scale:1.08;animation:wig .5s}
+.card li:active{cursor:grabbing;animation:none;z-index:3}
+@keyframes wig{30%{rotate:6deg}70%{rotate:-7deg}}
+@media(prefers-reduced-motion:reduce){.card li:hover{animation:none}}

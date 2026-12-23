@@ -1,0 +1,65 @@
+.case{--bg:#14241a;--orange:#f47a20;background:var(--bg);padding:0 max(24px,calc((100% - 1620px)/2)) 90px}
+/* Title + carousel + thumbnails ek screen madhe */
+.c-view{display:flex;flex-direction:column;height:100vh;height:100svh;min-height:520px;padding:clamp(128px,17vh,160px) 0 clamp(12px,2.5vh,28px)}
+.flowbox{flex:1;min-height:0;display:flex;flex-direction:column}
+.c-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px}
+.case h1{font:700 clamp(48px,min(10vw,12vh),150px)/1 Antonio,sans-serif}
+.c-head.is-long h1{font-size:clamp(36px,min(6.5vw,9.5vh),110px)}
+.c-pill{background:var(--orange);color:#111;font-weight:700;font-size:clamp(15px,1.3vw,21px);border-radius:40px;padding:14px 26px}
+
+/* Coverflow: madhla motha, bajuche lahan ani fade */
+.stage{position:relative;flex:1;min-height:0;container-type:size;margin:clamp(10px,2vh,28px) 0;overflow:hidden;touch-action:pan-y}
+.slide{position:absolute;left:50%;top:50%;width:min(75cqh,72cqw);height:min(100cqh,96cqw);padding:0;border:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.4);transition:transform .5s,opacity .5s,visibility .5s}
+.slide img{display:block;width:100%;height:100%;object-fit:contain}
+.slide[data-pos="0"]{opacity:1;visibility:visible;z-index:2;transform:translate(-50%,-50%);cursor:default}
+.slide[data-pos="-1"],.slide[data-pos="1"]{opacity:.55;visibility:visible;z-index:1}
+.slide[data-pos="-1"]{transform:translate(-148%,-50%) scale(.73)}
+.slide[data-pos="1"]{transform:translate(48%,-50%) scale(.71)}
+.slide[data-pos="-1"]:hover,.slide[data-pos="1"]:hover{opacity:.8}
+
+.thumbs{display:flex;gap:clamp(6px,1vw,14px);list-style:none;width:fit-content;max-width:100%;margin:0 auto;padding:6px 4px 10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--orange) #ffffff1a}
+.thumbs::-webkit-scrollbar{height:6px}
+.thumbs::-webkit-scrollbar-track{background:#ffffff1a;border-radius:99px}
+.thumbs::-webkit-scrollbar-thumb{background:var(--orange);border-radius:99px}
+.thumbs li{flex:0 0 calc(min(118px,13vh) * .76)}
+.thumbs button{display:block;width:100%;aspect-ratio:135/178;padding:6px;background:#fff;border:3px solid transparent;border-radius:14px;cursor:pointer;transition:translate .2s}
+.thumbs button:hover{translate:0 -5px}
+.thumbs button[aria-current]{border-color:var(--orange)}
+.thumbs img{display:block;width:100%;height:100%;object-fit:contain}
+.case button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px 90px;margin-top:48px}
+.story h2{font:700 clamp(32px,2.8vw,46px)/1.2 Antonio,sans-serif;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.story p{color:#d5ddd7;font-size:clamp(16px,1.2vw,21px);line-height:1.65}
+
+@media(max-width:900px){
+ .thumbs{padding:6px 3px 10px}
+ .thumbs li{flex:0 0 64px}
+ .story{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.slide,.thumbs button{transition:none}}
+
+/* Eye icon: madhlya poster chya ujvya kadela */
+.eye{position:absolute;z-index:3;top:50%;left:calc(50% + min(75cqh,72cqw) / 2 - 58px);translate:0 -50%;display:grid;place-items:center;width:46px;height:46px;border:2px solid #fff;border-radius:50%;background:#000a;color:#fff;cursor:pointer;transition:background .2s,scale .2s}
+.eye:hover{background:var(--orange);scale:1.1}
+.eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* Lightbox */
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:64px clamp(12px,6vw,90px);border:0;background:#000e}
+.lightbox[open]{display:grid;place-items:center}
+.lightbox::backdrop{background:transparent}
+.lightbox img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.lightbox button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff2;color:#fff;font:400 32px/1 Raleway,sans-serif;cursor:pointer}
+.lightbox button:hover{background:#f47a20}
+.lightbox button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lb-close{top:12px;right:12px}
+.lb-prev,.lb-next{top:calc(50% - 23px)}
+.lb-prev{left:10px}.lb-next{right:10px}
+@media(max-width:600px){.lb-prev,.lb-next{top:auto;bottom:10px}.lb-prev{left:30%}.lb-next{right:30%}}
+
+/* Related work: work.html sarkhe folder cards */
+.related{margin-top:90px;padding-top:56px;border-top:1px solid #ffffff26}
+.r-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:36px}
+.r-head h2{font:700 clamp(40px,5vw,72px)/1.1 Antonio,sans-serif;text-transform:uppercase}
+.r-head a{color:var(--orange);font-weight:700}
+.related .folders{max-width:1340px;margin-inline:auto}

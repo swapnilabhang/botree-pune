@@ -1,0 +1,13 @@
+.work{padding:140px max(24px,calc((100% - 1340px)/2)) 90px}
+.work h1{font-size:clamp(56px,8vw,110px);margin:0 0 48px}
+.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;list-style:none;margin:0;padding:0}
+.folder{--c:#ed1164;--t:#fff;display:flex;flex-direction:column;transition:translate .25s}
+.folder:nth-child(3n+2){--c:#47a5ae;--t:#000}
+.folder:nth-child(3n){--c:#fff200;--t:#000}
+.folder:hover{translate:0 -10px}
+.folder h2{align-self:flex-start;max-width:90%;margin:0;padding:10px 24px 6px;border-radius:16px 16px 0 0;background:var(--c);color:var(--t);font-size:22px;line-height:1.3}
+.folder div{flex:1;background:var(--c);padding:14px;border-radius:0 16px 16px 16px}
+.folder img{display:block;width:100%;aspect-ratio:432/370;object-fit:cover;border-radius:8px}
+@media(max-width:900px){.folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.folders{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.folder{transition:none}}

@@ -1,0 +1,19 @@
+.contact{background:#47a5ae;color:#0d0d0f;padding:120px 5% 64px}
+.contact h1{font-size:clamp(52px,8vw,120px);text-align:center;margin-bottom:36px}
+.postcard{max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;background:#fffdf5;border-radius:12px;box-shadow:0 30px 60px #0004;rotate:-1deg}
+.pc-form{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;padding:clamp(24px,4vw,48px)}
+.pc-form label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.pc-form input,.pc-form textarea{width:100%;padding:10px 0;border:0;border-bottom:2px solid #47a5ae;background:transparent;color:inherit;font:500 18px Raleway,sans-serif}
+.pc-form textarea{resize:vertical}
+.pc-form button{align-self:flex-start;background:#ed1164;color:#fff;border:0;border-radius:40px;padding:16px 44px;font:700 20px Antonio,sans-serif;text-transform:uppercase;cursor:pointer}
+.pc-form :focus-visible,.pc-to a:focus-visible{outline:3px solid #ed1164;outline-offset:3px}
+.pc-note:empty{display:none}
+.pc-to{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:28px;padding:clamp(24px,4vw,48px);border-left:2px dashed #0d0d0f55}
+.stamp{align-self:flex-end;width:120px;height:140px;display:grid;place-items:center;border:6px dotted #ed1164;background:#fff200;rotate:5deg}
+.stamp img{width:56px}
+.pc-to h2{font-size:34px}
+.pc-to address{font-style:normal;font-size:19px;line-height:2;border-bottom:1px solid #0d0d0f33}
+.pc-to p{font-weight:700;line-height:2}
+.pc-to a{color:inherit;font-weight:700;overflow-wrap:anywhere}
+.cities{max-width:1140px;margin:48px auto 0;text-align:center;font:700 24px/1.8 Antonio,sans-serif;text-transform:uppercase}
+@media(max-width:800px){.pc-to{border-left:0;border-top:2px dashed #0d0d0f55}.postcard{rotate:none}}

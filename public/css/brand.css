@@ -1,0 +1,15 @@
+/* Brand colors: rang badalayche asel tar fakt ithe */
+:root{--yellow:#fff200;--pink:#ed1164;--teal:#47a5ae}
+.col{box-shadow:inset 0 0 0 0 var(--yellow);transition:background .4s,box-shadow .3s}
+.col:hover,.col:focus-visible{box-shadow:inset 0 -10px 0 0 var(--yellow)}
+.about .swoosh,.about .arrow{stroke:var(--teal)}
+.s-count{color:var(--teal)}
+.s-arrow{stroke:var(--teal)}
+.info a:hover{background:var(--teal);border-color:var(--teal);color:#000}
+.foot h3{color:var(--yellow)}
+.foot .foot-cta{background:var(--yellow);color:#000}
+.foot .foot-cta:hover{background:var(--teal);color:#000}
+.foot-top{border-color:var(--teal)}
+.foot-base{border-color:var(--teal)}
+@media(max-width:900px){.nav-menu .nav-cta{background:var(--yellow);color:#000}}
+::selection{background:var(--yellow);color:#000}

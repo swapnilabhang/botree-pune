@@ -1,0 +1,28 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;color:#080808;font-family:"DM Mono",monospace}
+.logo{display:inline-block;padding:28px 54px;font:600 26px Poppins,sans-serif;color:inherit;text-decoration:none}
+main{width:min(1600px,84%);margin:0 auto;padding:130px 0 90px}
+header{text-align:center;margin-bottom:90px}
+header p{color:var(--pink);font-size:19px;margin-bottom:28px}
+h1,h2,.more{font-family:Antonio,sans-serif;font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(40px,5vw,96px);line-height:1.1}
+.post{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 39.4%;gap:30px;align-items:center;border-top:1px solid #e5e5e5;padding:3px 0;color:inherit;text-decoration:none}
+.meta{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:clamp(13px,1vw,19px);margin-bottom:24px}
+.meta span{display:flex;align-items:center;gap:10px}
+.meta svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+h2{font-size:clamp(24px,2.7vw,52px);line-height:1.2}
+.post img{position:relative;z-index:1;width:100%;height:clamp(150px,12vw,230px);object-fit:cover;transition:transform .45s ease}
+.more{position:absolute;right:0;top:50%;display:flex;gap:24px;color:var(--pink);font-size:clamp(20px,1.8vw,34px);white-space:nowrap;opacity:0;transform:translate(30px,-50%);transition:.45s}
+.more b{font-family:sans-serif}
+@media(min-width:901px){
+ .post:hover img,.post:focus-visible img{transform:translateX(-200px)}
+ .post:hover .more,.post:focus-visible .more{opacity:1;transform:translate(0,-50%)}
+}
+@media(max-width:900px),(hover:none){
+ .post{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}
+ .post img{height:200px}
+ .more{position:static;opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.post img,.more{transition:none}}
+.logo img{display:block;width:52px}
+.post{min-height:240px}
